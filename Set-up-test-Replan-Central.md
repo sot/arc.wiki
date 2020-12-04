@@ -41,6 +41,8 @@ make -n install
 # Install to $SKA which should be ${ska_dir} in this example
 make install
 
+# The running user will also need a .netrc file with credentials for occweb
+
 # From that point, the scripts referenced in task_schedule.cfg should be runnable
 # from $SKA/share/arc3 and the output for www should be visible in $SKA/www/ASPECT/arc3.
 # If testing will require "live" testing to a webserver, that can be accomplished with
