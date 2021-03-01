@@ -29,6 +29,10 @@ for file in ACE.h5 GOES_X.h5 hrc_shield.h5 ACE_hourly_avg.npy;
 do rsync -a /proj/sot/ska/data/arc3/$file data/arc3/;
 done;
 
+# Link kadi data
+ln -s /proj/sot/ska/data/kadi data/kadi
+
+
 # Source into the new SKA
 source ${ska_dir}/bin/ska_envs.sh
 
