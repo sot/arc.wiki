@@ -51,6 +51,8 @@ make -n install
 # Install to $SKA which should be ${ska_dir} in this example
 make install
 
+mkdir -p $SKA_DATA/arc3/iFOT_time_machine
+
 # The running user will also need a .netrc file with credentials for occweb
 
 # From that point, the scripts referenced in task_schedule.cfg should be runnable
