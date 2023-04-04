@@ -10,13 +10,9 @@ export ska_dir=/fido.real/kadi/arc3_test
 
 wget https://repo.anaconda.com/miniconda/Miniconda3-py310_22.11.1-1-Linux-x86_64.sh
 
+(I also confirmed sha256sum as 00938c3534750a0e4069499baf8f4e6dc1c2e471c86a59caa0dd03f4a9269db6 )
 
---
-
-
-<br class="Apple-interchange-newline">
-
-bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p $ska_dir
+bash Miniconda3-py310_22.11.1-1-Linux-x86_64.sh -b -p $ska_dir
 
 export PATH=${ska_dir}/bin:$PATH
 
