@@ -8,7 +8,13 @@
 
 export ska_dir=/fido.real/kadi/arc3_test
 
-wget https://repo.anaconda.com/miniconda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
+wget https://repo.anaconda.com/miniconda/Miniconda3-py310_22.11.1-1-Linux-x86_64.sh
+
+
+--
+
+
+<br class="Apple-interchange-newline">
 
 bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p $ska_dir
 
