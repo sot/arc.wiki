@@ -19,8 +19,12 @@ export PATH=${ska_dir}/bin:$PATH
 # Install ska3 environment in test area.
 # Note that since arc is not a ska3-flight package just now, one could use ska3-flight instead of ska3-flight-latest,
 # but it might be better test practice to use latest.
+#conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight \
+#  ska3-flight-latest ska3-core-latest ska3-perl-latest
+
+# Latest packages are not working, use the non-latest versions
 conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight \
-  ska3-flight-latest ska3-core-latest ska3-perl-latest
+   ska3-flight ska3-core ska3-perl
 
 
 cd $ska_dir
