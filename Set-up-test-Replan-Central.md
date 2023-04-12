@@ -37,6 +37,8 @@ done;
 
 # Link kadi data
 ln -s /proj/sot/ska/data/kadi data/kadi
+# Link eng archive data
+ln -s /proj/sot/ska/data/eng_archive data/eng_archive
 
 
 # Source into the new SKA
