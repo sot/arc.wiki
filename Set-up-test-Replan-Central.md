@@ -2,17 +2,17 @@
 ```
  Set up new conda
 
-# Not sure what directory makes sense for you for a test environment Malgosia?
-# Export directory on a linux box?
-# In my example I'll use export on my machine, this is a bash example
+# Get a clean shell with no conda environment
+env -i bash --rcfile /etc/profile
 
+# Define the location for the test environment
 export ska_dir=/fido.real/kadi/arc3_test
 
-wget https://repo.anaconda.com/miniconda/Miniconda3-py310_22.11.1-1-Linux-x86_64.sh
+wget https://github.com/conda-forge/miniforge/releases/download/24.9.2-0/Miniforge3-24.9.2-0-Linux-x86_64.sh
+wget https://github.com/conda-forge/miniforge/releases/download/24.9.2-0/Miniforge3-24.9.2-0-Linux-x86_64.sh.sha256
+shasum -c Miniforge3-24.9.2-0-Linux-x86_64.sh.sha256
 
-(I also confirmed sha256sum as 00938c3534750a0e4069499baf8f4e6dc1c2e471c86a59caa0dd03f4a9269db6 )
-
-bash Miniconda3-py310_22.11.1-1-Linux-x86_64.sh -b -p $ska_dir
+bash Miniforge3-24.9.2-0-Linux-x86_64.sh -b -p $ska_dir
 
 export PATH=${ska_dir}/bin:$PATH
 
@@ -22,9 +22,9 @@ export PATH=${ska_dir}/bin:$PATH
 #conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight \
 #  ska3-flight-latest ska3-core-latest ska3-perl-latest
 
-# Latest packages are not working, use the non-latest versions
-conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight \
-   ska3-flight ska3-core ska3-perl
+
+# if testing to install in flight - use ska3-flight not ska3-flight-latest
+mamba install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight ska3-core ska3-perl python==3.11.8  -c conda-forge
 
 
 cd $ska_dir
@@ -39,6 +39,8 @@ done;
 ln -s /proj/sot/ska/data/kadi data/kadi
 # Link eng archive data
 ln -s /proj/sot/ska/data/eng_archive data/eng_archive
+# Link dsn summary
+ln -s /proj/sot/ska/data/dsn_summary data/dsn_summary
 
 
 # Source into the new SKA
@@ -46,8 +48,8 @@ source ${ska_dir}/bin/ska_envs.sh
 
 # Install arc
 cd ~/git/arc
-# Checkout a version for testing such as perl_netrc or master
-git checkout perl_netrc
+# Checkout a version for testing such as timeline-avail-comms or master
+git checkout timeline-avail-comms
 # review paths with make -n
 make -n install
 # Install to $SKA which should be ${ska_dir} in this example
