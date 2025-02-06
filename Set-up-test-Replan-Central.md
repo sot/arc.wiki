@@ -31,7 +31,7 @@ cd $ska_dir
 mkdir -p data/arc3
 mkdir -p www/ASPECT/arc3
 # Copy the data over from the flight replan central to seed the testing
-for file in ACE.h5 GOES_X.h5 hrc_shield.h5 ACE_hourly_avg.npy;
+for file in ACE.h5 GOES_X.h5 hrc_shield.h5 ACE_hourly_avg.npy comms_avail.html;
 do rsync -a /proj/sot/ska/data/arc3/$file data/arc3/;
 done;
 
