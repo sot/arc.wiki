@@ -24,7 +24,7 @@ export PATH=${ska_dir}/bin:$PATH
 
 
 # if testing to install in flight - use ska3-flight not ska3-flight-latest
-mamba install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight ska3-core ska3-perl python==3.11.8  -c conda-forge
+conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight ska3-core ska3-perl python==3.11.8  -c conda-forge
 
 
 cd $ska_dir
